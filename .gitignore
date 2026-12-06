@@ -5,3 +5,4 @@
 .env.*
 /tenon-demo.db
 /tenon-demo.db-*
+tenon.key

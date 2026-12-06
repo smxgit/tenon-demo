@@ -3,7 +3,7 @@ module tenon-demo
 go 1.27
 
 require (
-	github.com/smxgit/tenon v0.6.0-rc.1
+	github.com/smxgit/tenon v0.6.1-0.20261206180604-4f5f900764b9
 	github.com/smxgit/tenon/starters/sqlite v0.6.0-rc.1
 )
 

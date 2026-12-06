@@ -191,7 +191,12 @@ func (r *tenonTaskRepo) Count(ctx context.Context) (int64, error) {
 
 // ExistsByID implements TaskRepo.ExistsByID.
 func (r *tenonTaskRepo) ExistsByID(ctx context.Context, id uuid.UUID) (bool, error) {
-	return tenonExists(ctx, r.db, "SELECT 1 FROM tasks WHERE id = ?", id)
+	var one int64
+	err := r.db.QueryRow(ctx, "SELECT 1 FROM tasks WHERE id = ?", id).Scan(&one)
+	if errors.Is(err, data.ErrNotFound) {
+		return false, nil
+	}
+	return err == nil, err
 }
 
 // DeleteByID implements TaskRepo.DeleteByID.
@@ -245,16 +250,6 @@ func (r *tenonTaskRepo) FindAllByOrderByCreatedAtDescIDDesc(ctx context.Context,
 		return data.Slice[Task]{}, err
 	}
 	return data.SliceOf(items, p), nil
-}
-
-// tenonExists reports whether a query returns a row.
-func tenonExists(ctx context.Context, db *data.DB, q string, args ...any) (bool, error) {
-	var one int64
-	err := db.QueryRow(ctx, q, args...).Scan(&one)
-	if errors.Is(err, data.ErrNotFound) {
-		return false, nil
-	}
-	return err == nil, err
 }
 
 // tenonDecodeBodyTaskInput reads the JSON body of TaskInput.
