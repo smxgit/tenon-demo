@@ -1,0 +1,8 @@
+build:
+  targets: [linux/amd64, linux/arm64, darwin/arm64, windows/amd64]
+  outputs:
+    archives:
+    image: { repository: ghcr.io/smxgit/tenon-demo }
+    packages: { maintainer: "Tenon demo <demo@example.com>", license: MIT }
+    installers: [homebrew, scoop, winget]
+    deploy: [kustomize, helm, compose, systemd]

@@ -1,0 +1,7 @@
+/tenon-demo
+/tenon-demo.exe
+.env
+/dist/
+.env.*
+/tenon-demo.db
+/tenon-demo.db-*

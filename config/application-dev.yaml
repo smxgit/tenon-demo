@@ -1,0 +1,11 @@
+# Local development: readable logs, plain HTTP on localhost:8080
+# (no server.tls.mode), management on localhost:9090.
+log:
+  format: text
+  level: debug
+
+# A local SQLite file; the migrations are applied at start.
+datasource:
+  url: sqlite:tenon-demo.db
+data:
+  migrate-on-start: true

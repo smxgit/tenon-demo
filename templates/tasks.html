@@ -1,0 +1,38 @@
+{{/* The tasks pages, written by tenon gen resource: yours to change. */}}
+{{define "tasks_index"}}
+<h1>Tasks</h1>
+<table>
+<thead><tr><th>Title</th><th>Done</th><th></th></tr></thead>
+<tbody>
+{{range .Items}}<tr>
+<td>{{.Title}}</td>
+<td>{{if .Done}}yes{{else}}no{{end}}</td>
+<td><a href="/tasks/{{.ID}}/edit">Edit</a>
+<form method="post" action="/tasks/{{.ID}}/delete"><button>Delete</button></form></td>
+</tr>
+{{else}}<tr><td colspan="3">No tasks yet.</td></tr>
+{{end}}</tbody>
+</table>
+{{if .Next}}<p><a href="/tasks?page={{.Next}}">Next page</a></p>{{end}}
+<h2>New task</h2>
+<form method="post" action="/tasks">
+{{template "tasks_fields" .}}
+<button>Create</button>
+</form>
+{{end}}
+
+{{define "tasks_edit"}}
+<h1>Edit task</h1>
+<form method="post" action="/tasks/{{.Form.ID}}">
+{{template "tasks_fields" .}}
+<button>Save</button> <a href="/tasks">Cancel</a>
+</form>
+{{end}}
+
+{{define "tasks_fields"}}
+{{with index .Errors ""}}<p class="error">{{.}}</p>{{end}}
+<p><label>Title <input name="title" value="{{.Form.Title}}" maxlength="255" required></label>
+{{with index .Errors "title"}}<small class="error">{{.}}</small>{{end}}</p>
+<p><label>Done <input type="checkbox" name="done"{{if .Form.Done}} checked{{end}}></label>
+{{with index .Errors "done"}}<small class="error">{{.}}</small>{{end}}</p>
+{{end}}
